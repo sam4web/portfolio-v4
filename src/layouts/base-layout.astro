@@ -48,9 +48,11 @@ const {
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">
       <input id="my-drawer" type="checkbox" class="drawer-toggle" />
-      <div class="drawer-content bg-base-100">
+      <div
+        class="drawer-content bg-base-100 flex min-h-dvh w-full max-w-dvw flex-col"
+      >
         <Header title={SITE_TITLE} />
-        <div class="md:flex md:justify-center">
+        <div class="flex-1 md:flex md:justify-center">
           <main class="max-w-[100vw] p-6 pt-10 lg:max-w-[900px]">
             <slot />
           </main>

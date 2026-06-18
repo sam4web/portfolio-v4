@@ -2,10 +2,13 @@
 import { getCollection } from "astro:content";
 import HorizontalCard from "~/components/horizontal-card.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
+import createSlug from "~/lib/create-slug";
 
-// const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 
-// const last_posts = posts.slice(0, 3);
+const last_posts = posts.slice(0, 3);
 ---
 
 <BaseLayout sideBarActiveItemID="home">
@@ -61,7 +64,6 @@ import BaseLayout from "~/layouts/base-layout.astro";
     <div class="mt-24 mb-5 w-full text-3xl font-bold">Latest from blog</div>
   </div>
 
-  <!--
   {
     last_posts.map((post) => (
       <>
@@ -69,12 +71,12 @@ import BaseLayout from "~/layouts/base-layout.astro";
           title={post.data.title}
           img={post.data.heroImage}
           desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
+          url={"/blog/" + createSlug(post.data.title, post.id)}
           target="_self"
           badge={post.data.badge}
         />
         <div class="divider my-0" />
       </>
     ))
-  } -->
+  }
 </BaseLayout>
