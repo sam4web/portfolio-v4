@@ -6,7 +6,7 @@ const { title, date, sourceUrl, liveUrl, target = "_blank" } = Astro.props;
   class="bg-base-100 hover:bg-base-200 flex items-center justify-between gap-3 rounded-md px-4 py-2 transition"
 >
   <div class="min-w-0">
-    <h3 class="truncate text-sm font-semibold">{title}</h3>
+    <h3 class="truncate text-sm font-semibold capitalize">{title}</h3>
     {date && <p class="text-xs opacity-60">{date}</p>}
   </div>
 

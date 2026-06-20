@@ -5,6 +5,8 @@ import FeaturedProjectCard from "~/components/featured-project-card.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
 import createSlug from "~/lib/create-slug";
 
+import { featuredProjects } from "~/data/projects";
+
 const posts = (await getCollection("posts")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
@@ -14,58 +16,64 @@ const last_posts = posts.slice(0, 3);
 
 <BaseLayout sideBarActiveItemID="home">
   <div class="mt-5 pb-24">
-    <div class="mb-2 py-1 text-xl">Hey there 👋</div>
-    <div class="text-5xl font-bold">I'm Sijal Manandhar</div>
-    <div class="py-3 text-3xl font-bold">
-      Software Engineer and Entrepreneur
+    <div class="mb-2 flex items-center gap-1.5 py-1 text-xl">
+      Hey there
+      <span role="img" aria-label={"wave"} aria-hidden={false}> 👋🏻 </span>
     </div>
-    <div class="py-2">
-      <text class="text-lg">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea cum
-        exercitationem veniam, illo accusantium molestias incidunt autem. Quia,
-        iure? Beatae, ea. Mollitia dolor amet nulla perspiciatis ratione, est
-        ipsum minima!
-      </text>
+
+    <div class="text-5xl font-bold">
+      I'm
+      <span class="text-primary"> Sijal Manandhar </span>
     </div>
-    <div class="mt-8">
-      <a class="btn" href="https://twitter.com/manuelernestog" target="_blank">
+    <div class="pt-3 pb-4 text-3xl font-bold">Full-Stack Web Developer</div>
+    <div class="space-y-3.5 py-2">
+      <p class="text-lg">
+        I build practical, reliable web applications with a focus on clean
+        design, scalable architecture, and efficient user experiences. My work
+        spans both front-end and back-end development, where I aim to turn ideas
+        into well-structured, functional products.
+      </p>
+      <p class="text-lg">
+        I enjoy solving real-world problems through thoughtful
+        engineering—balancing usability, performance, and maintainability in
+        every project I take on.
+      </p>
+      <p class="text-lg">
+        Beyond development, I stay engaged with the tech community through
+        GitHub, continuous learning, and collaboration with other developers.
+        I’m always interested in meaningful projects and opportunities to build
+        things that make an impact.
+      </p>
+    </div>
+    <div class="mt-6">
+      <a class="btn" href="https://x.com/samdotdev" target="_blank">
         Let's connect!
       </a>
     </div>
   </div>
 
   <div>
-    <div class="mb-2 w-full text-3xl font-bold">My last projects {"</>"}</div>
+    <div class="mb-2 w-full text-3xl font-bold">Featured Projects {"</>"}</div>
   </div>
 
-  <FeaturedProjectCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    sourceUrl="/"
-    liveUrl="/"
-  />
-  <div class="divider my-0"></div>
+  {
+    featuredProjects.slice(0, 3).map((project) => (
+      <>
+        <FeaturedProjectCard
+          tags={project.tags}
+          title={project.name}
+          img={project?.image ?? ""}
+          desc={project.description}
+          sourceUrl={project.sourceUrl}
+          liveUrl={project.liveUrl}
+        />
+        <div class="divider my-0" />
+      </>
+    ))
+  }
 
-  <FeaturedProjectCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    sourceUrl="/"
-    liveUrl="/"
-  />
-  <div class="divider my-0"></div>
-
-  <FeaturedProjectCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    sourceUrl="/"
-    liveUrl="/"
-  />
-  <div class="divider my-0"></div>
   <div>
-    <div class="mt-24 mb-5 w-full text-3xl font-bold">Latest from blog</div>
+    <div class="mt-24 mb-5 w-full text-3xl font-bold">Latest Posts</div>
   </div>
 
   {

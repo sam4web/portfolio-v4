@@ -2,6 +2,8 @@
 import ProjectCard from "~/components/project-card.astro";
 import FeaturedProjectCard from "~/components/featured-project-card.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
+
+import { featuredProjects, projects } from "~/data/projects";
 ---
 
 <BaseLayout title="Projects" sideBarActiveItemID="projects">
@@ -9,31 +11,34 @@ import BaseLayout from "~/layouts/base-layout.astro";
     <div class="mb-5 w-full text-3xl font-bold">Featured Projects</div>
   </div>
 
-  <FeaturedProjectCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    sourceUrl="/"
-    liveUrl="/"
-  />
-  <div class="divider my-0"></div>
-  <FeaturedProjectCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    sourceUrl="/"
-    liveUrl="/"
-  />
-  <div class="divider my-0"></div>
-
+  {
+    featuredProjects.map((project) => (
+      <>
+        <FeaturedProjectCard
+          tags={project.tags}
+          title={project.name}
+          img={project?.image ?? ""}
+          desc={project.description}
+          sourceUrl={project.sourceUrl}
+          liveUrl={project.liveUrl}
+        />
+        <div class="divider my-0" />
+      </>
+    ))
+  }
   <div>
     <div class="mt-10 mb-5 w-full text-3xl font-bold">Other Projects</div>
   </div>
 
-  <ProjectCard title="Demo Project 3" date="2020" sourceUrl="/" liveUrl="/" />
-  <ProjectCard title="Demo Project 4" date="2020" sourceUrl="/" liveUrl="/" />
-  <ProjectCard title="Demo Project 5" date="2020" sourceUrl="/" liveUrl="/" />
-  <ProjectCard title="Demo Project 6" date="2020" sourceUrl="/" liveUrl="/" />
-  <ProjectCard title="Demo Project 7" date="2020" sourceUrl="/" liveUrl="/" />
+  {
+    projects.map((project) => (
+      <ProjectCard
+        title={project.title}
+        date={project.year}
+        sourceUrl={project.sourceUrl}
+        liveUrl={project.liveUrl}
+      />
+    ))
+  }
   <div class="divider my-0"></div>
 </BaseLayout>
