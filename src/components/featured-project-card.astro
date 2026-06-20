@@ -1,0 +1,48 @@
+---
+const { title, img, desc, sourceUrl, liveUrl, target = "_blank" } = Astro.props;
+
+import { Image } from "astro:assets";
+---
+
+<div
+  class="bg-base-100 rounded-lg transition ease-in-out hover:scale-[102%] hover:shadow-xl"
+>
+  <div class="hero-content flex-col md:flex-row">
+    {
+      img && (
+        <Image
+          src={img}
+          width={750}
+          height={422}
+          format="webp"
+          alt={title}
+          class="max-w-full rounded-lg md:max-w-[13rem]"
+        />
+      )
+    }
+
+    <div class="w-full grow">
+      <h1 class="text-xl font-bold">{title}</h1>
+
+      <p class="py-2 text-base opacity-80">{desc}</p>
+
+      <div class="mt-3 flex justify-end gap-3">
+        {
+          sourceUrl && (
+            <a href={sourceUrl} target={target} class="btn btn-sm btn-outline">
+              Source Code
+            </a>
+          )
+        }
+
+        {
+          liveUrl && (
+            <a href={liveUrl} target={target} class="btn btn-sm btn-primary">
+              Live Site
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</div>

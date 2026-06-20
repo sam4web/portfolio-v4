@@ -1,0 +1,38 @@
+---
+const { title, date, sourceUrl, liveUrl, target = "_blank" } = Astro.props;
+---
+
+<div
+  class="bg-base-100 hover:bg-base-200 flex items-center justify-between gap-3 rounded-md px-4 py-2 transition"
+>
+  <div class="min-w-0">
+    <h3 class="truncate text-sm font-semibold">{title}</h3>
+    {date && <p class="text-xs opacity-60">{date}</p>}
+  </div>
+
+  <div class="flex shrink-0 gap-2">
+    {
+      sourceUrl && (
+        <a
+          href={sourceUrl}
+          target={target}
+          class="btn btn-ghost btn-xs text-xs"
+        >
+          Code
+        </a>
+      )
+    }
+
+    {
+      liveUrl && (
+        <a
+          href={liveUrl}
+          target={target}
+          class="btn btn-primary btn-xs text-xs"
+        >
+          Live
+        </a>
+      )
+    }
+  </div>
+</div>

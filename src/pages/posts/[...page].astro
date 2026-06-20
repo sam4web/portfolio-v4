@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPathsOptions } from "astro";
 import { getCollection } from "astro:content";
-import HorizontalCard from "~/components/horizontal-card.astro";
+import BlogPostCard from "~/components/blog-post-card.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
 import createSlug from "~/lib/create-slug";
 
@@ -29,12 +29,13 @@ const { page } = Astro.props;
       <ul>
         {page.data.map((post) => (
           <>
-            <HorizontalCard
+            <BlogPostCard
               title={post.data.title}
               img={post.data.heroImage}
               desc={post.data.description}
               url={"/posts/" + createSlug(post.data.title, post.id)}
               target="_self"
+              date={Date.now()}
               badge={post.data.badge}
               tags={post.data.tags}
             />

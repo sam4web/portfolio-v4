@@ -1,4 +1,9 @@
 @import "tailwindcss";
+
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+@plugin "@tailwindcss/typography";
+
 @plugin "daisyui";
 @plugin "daisyui/theme" {
   name: "forest";
@@ -33,6 +38,10 @@
   --border: 1px;
   --depth: 0;
   --noise: 0;
+}
+
+body {
+  font-family: "JetBrains Mono Variable", monospace;
 }
 
 .time-line-container > div:last-child .education__time > .education__line {

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
-import HorizontalCard from "~/components/horizontal-card.astro";
+import BlogPostCard from "~/components/blog-post-card.astro";
+import FeaturedProjectCard from "~/components/featured-project-card.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
 import createSlug from "~/lib/create-slug";
 
@@ -13,7 +14,7 @@ const last_posts = posts.slice(0, 3);
 
 <BaseLayout sideBarActiveItemID="home">
   <div class="mt-5 pb-24">
-    <div class="py-1 text-xl">Hey there 👋</div>
+    <div class="mb-2 py-1 text-xl">Hey there 👋</div>
     <div class="text-5xl font-bold">I'm Sijal Manandhar</div>
     <div class="py-3 text-3xl font-bold">
       Software Engineer and Entrepreneur
@@ -37,29 +38,32 @@ const last_posts = posts.slice(0, 3);
     <div class="mb-2 w-full text-3xl font-bold">My last projects {"</>"}</div>
   </div>
 
-  <HorizontalCard
+  <FeaturedProjectCard
     title="Demo Project 1"
     img="/post_img.webp"
     desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="NEW"
+    sourceUrl="/"
+    liveUrl="/"
   />
   <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 3"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="FOSS"
-  />
 
+  <FeaturedProjectCard
+    title="Demo Project 1"
+    img="/post_img.webp"
+    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    sourceUrl="/"
+    liveUrl="/"
+  />
+  <div class="divider my-0"></div>
+
+  <FeaturedProjectCard
+    title="Demo Project 1"
+    img="/post_img.webp"
+    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    sourceUrl="/"
+    liveUrl="/"
+  />
+  <div class="divider my-0"></div>
   <div>
     <div class="mt-24 mb-5 w-full text-3xl font-bold">Latest from blog</div>
   </div>
@@ -67,13 +71,15 @@ const last_posts = posts.slice(0, 3);
   {
     last_posts.map((post) => (
       <>
-        <HorizontalCard
+        <BlogPostCard
           title={post.data.title}
           img={post.data.heroImage}
           desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.id)}
+          url={"/posts/" + createSlug(post.data.title, post.id)}
           target="_self"
+          date={Date.now()}
           badge={post.data.badge}
+          tags={post.data.tags}
         />
         <div class="divider my-0" />
       </>
