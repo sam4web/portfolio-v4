@@ -1,5 +1,5 @@
 ---
-import TimeLine from "~/components/time-line.astro";
+import TimeLine from "~/components/timeline.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
 ---
 
@@ -9,12 +9,13 @@ import BaseLayout from "~/layouts/base-layout.astro";
   </div>
 
   <div class="mb-10 text-justify">
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-    tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-    quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-    consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-    cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
-    non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    Passionate web developer focused on building modern, practical, and
+    user-centered applications. I enjoy transforming ideas into reliable digital
+    products through clean code, intuitive interfaces, and efficient system
+    design. My primary interests include full-stack web development, software
+    architecture, and creating solutions that solve real-world problems. I am
+    continuously expanding my knowledge through personal projects, open-source
+    contributions, and self-directed learning.
   </div>
 
   <div class="mb-5">
@@ -23,87 +24,164 @@ import BaseLayout from "~/layouts/base-layout.astro";
 
   <div class="time-line-container mb-10 grid gap-4">
     <TimeLine
-      title="Title Name"
-      subtitle="[start year] to [end year] at [Study Center Name], [City], [Country]"
-    />
+      title="Bachelor of Computer Applications (BCA)"
+      subtitle="2024 - Present • Bernhardt College, Kathmandu, Nepal"
+    >
+      Studying core computer science subjects including software engineering,
+      database systems, data structures, web development, and networking.
+    </TimeLine>
+
     <TimeLine
-      title="Title Name"
-      subtitle="[start year] to [end year] at [Study Center Name], [City], [Country]"
-    />
+      title="+2 Management"
+      subtitle="2022 - 2024 • Bernhardt Secondary School, Kathmandu, Nepal"
+    >
+      Completed higher secondary education with a focus in management and
+      introductory computer science.
+    </TimeLine>
   </div>
 
   <div class="mb-5">
-    <div class="w-full text-3xl font-bold">Experience</div>
+    <div class="w-full text-3xl font-bold">Relevant Coursework</div>
   </div>
 
   <div class="time-line-container mb-10">
-    <TimeLine
-      title="Job Title at Project or Company Name"
-      subtitle="From [Start Date] to [End Date] at [Company], [City], [Country]"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-      commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-      cupidatat non proident.
+    <TimeLine subtitle="Dr. Charles Severance">
+      <Fragment slot="title">
+        <a
+          href="https://www.py4e.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-hover link"
+        >
+          Python for Everybody
+        </a>
+      </Fragment>
+      Covered Python fundamentals including syntax, data structures, functions, and
+      basic OOP through practical coding exercises and problem-solving tasks.
     </TimeLine>
-    <TimeLine
-      title="Job Title at Project or Company Name"
-      subtitle="From [Start Date] to [End Date] at [Company], [City], [Country]"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-      commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-      cupidatat non proident.
+
+    <TimeLine subtitle="freeCodeCamp">
+      <Fragment slot="title">
+        <a
+          href="https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-hover link"
+        >
+          JavaScript Algorithms and Data Structures
+        </a>
+      </Fragment>
+
+      Studied JavaScript fundamentals, ES6+, object-oriented programming,
+      functional programming, algorithms, and data structures.
     </TimeLine>
-    <TimeLine
-      title="Job Title at Project or Company Name"
-      subtitle="From [Start Date] to [End Date] at [Company], [City], [Country]"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-      tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-      veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-      commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-      velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-      cupidatat non proident.
+
+    <TimeLine subtitle="Scrimba">
+      <Fragment slot="title">
+        <a
+          href="https://scrimba.com/learn-nodejs"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-hover link"
+        >
+          Learn Node.js (Backend Fundamentals)
+        </a>
+      </Fragment>
+
+      Learned Node.js fundamentals including modules, HTTP server creation,
+      asynchronous programming, and REST API development. Built small backend
+      applications to understand server-side architecture and request handling.
+    </TimeLine>
+
+    <TimeLine subtitle="Scrimba">
+      <Fragment slot="title">
+        <a
+          href="https://scrimbaguide.tech/docs/courses/javascript/expressjs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-hover link"
+        >
+          Learn Express.js (API Development)
+        </a>
+      </Fragment>
+
+      Built backend APIs using Express.js including routing, middleware, error
+      handling, and authentication concepts. Developed full-stack style backend
+      services with structured API design.
+    </TimeLine>
+
+    <TimeLine subtitle="Self-paced / Web Foundations">
+      <Fragment slot="title">
+        <a
+          href="https://www.coursera.org/learn/build-web-applications"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-hover link"
+        >
+          Web Application Architecture & Backend Fundamentals
+        </a>
+      </Fragment>
+
+      Learned core backend concepts including HTTP, client-server architecture,
+      request/response lifecycle, and basic server-side programming concepts.
+      Strengthened understanding of how web applications function under the
+      hood.
     </TimeLine>
   </div>
-
-  <div class="mb-5">
-    <div class="w-full text-3xl font-bold">Certifications</div>
-  </div>
-
-  <ul class="mx-6 mb-10 grid list-disc gap-2">
-    <li>
-      <a href="#" target="_blank"> Certification Name (with link)</a>
-    </li>
-    <li>
-      <a href="#" target="_blank"> Certification Name (with link)</a>
-    </li>
-  </ul>
 
   <div class="mb-5">
     <div class="w-full text-3xl font-bold">Skills</div>
   </div>
 
-  <ul class="mx-6 list-disc columns-2 md:columns-5">
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
-    <li>Skill Name</li>
+  <div class="mb-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div>
+      <h3 class="mb-3 text-lg font-semibold">Languages</h3>
+
+      <ul class="ml-5 list-disc space-y-1">
+        <li>JavaScript (ES6)</li>
+        <li>TypeScript</li>
+        <li>Python</li>
+        <li>Sql</li>
+        <li>C</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-3 text-lg font-semibold">Frameworks & Libraries</h3>
+
+      <ul class="ml-5 list-disc space-y-1">
+        <li>React</li>
+        <li>Svelte</li>
+        <li>Django</li>
+        <li>Django Rest Framework</li>
+        <li>Express</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="mb-3 text-lg font-semibold">Tools & Technologies</h3>
+
+      <ul class="ml-5 list-disc space-y-1">
+        <li>Git</li>
+        <li>Linux</li>
+        <li>Postman</li>
+        <li>Figma</li>
+        <li>VS Code</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mb-5">
+    <div class="w-full text-3xl font-bold">
+      Technologies I'm Currently Exploring
+    </div>
+  </div>
+
+  <ul class="mx-6 mb-10 list-disc columns-2 md:columns-3">
+    <li>Docker</li>
+    <li>PostgreSQL</li>
+    <li>System Design</li>
+    <li>CI/CD</li>
+    <li>Testing & Automation</li>
   </ul>
 </BaseLayout>
