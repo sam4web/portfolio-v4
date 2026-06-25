@@ -3,9 +3,20 @@ import TimeLine from "~/components/timeline.astro";
 import BaseLayout from "~/layouts/base-layout.astro";
 ---
 
-<BaseLayout title="Resume" sideBarActiveItemID="cv">
-  <div class="mb-5">
+<BaseLayout title="Resume | Sijal Manandhar" sideBarActiveItemID="cv">
+  <div
+    class="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+  >
     <div class="w-full text-3xl font-bold">Profile</div>
+
+    <a
+      href="/resume.pdf"
+      download="Sijal_Manandhar_Resume.pdf"
+      class="btn btn-primary px-2.25"
+      aria-label="Download Resume"
+    >
+      Download Resume
+    </a>
   </div>
 
   <div class="mb-10 text-justify">
@@ -22,7 +33,7 @@ import BaseLayout from "~/layouts/base-layout.astro";
     <div class="w-full text-3xl font-bold">Education</div>
   </div>
 
-  <div class="time-line-container mb-10 grid gap-4">
+  <div class="time-line-container mb-10">
     <TimeLine subtitle="2024 - Present • Bernhardt College, Kathmandu, Nepal">
       <Fragment slot="title">Bachelor of Computer Applications (BCA)</Fragment>
       Studying core computer science subjects including software engineering, database
