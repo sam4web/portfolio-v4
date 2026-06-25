@@ -6,6 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import astroMermaid from "astro-mermaid";
 
+import vercel from "@astrojs/vercel";
+
 // https://astro.build/config
 export default defineConfig({
   site: "http://localhost:4321",
@@ -15,4 +17,9 @@ export default defineConfig({
   },
 
   integrations: [sitemap(), astroMermaid()],
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
 });

@@ -2,7 +2,7 @@
 title: "How to Run Python in the Browser Using the Pyodide API"
 description: "A straightforward guide on how to execute Python code safely and instantly on the client-side using the Pyodide JavaScript API."
 pubDate: "2026-06-25"
-tags: [ "Python",  "JavaScript" , "Pyodide"]
+tags: ["Python", "JavaScript", "Pyodide"]
 ---
 
 # How to Run Python in the Browser Using the Pyodide API
@@ -12,7 +12,6 @@ When building websites that teach coding or run data scripts, developers traditi
 While this model works, it requires server maintenance, introduces network lag, and brings security risks from executing untrusted user code on your infrastructure.
 
 An alternative approach is to use the **Pyodide API** to run Python code directly inside the user's web browser. This creates a completely serverless environment where code runs instantly and securely at zero server cost.
-
 
 ## How it Works
 
@@ -49,7 +48,7 @@ async function getPyodide() {
 
   // loadPyodide is available globally after the script tag loads
   pyodideInstance = await loadPyodide({
-    indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/"
+    indexURL: "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/",
   });
 
   return pyodideInstance;
@@ -65,7 +64,8 @@ The `setStdout` API accepts a `batched` handler, which is called with a complete
 ```javascript
 async function runPythonCode(userCode) {
   const pyodide = await getPyodide();
-  if (!pyodide) return { success: false, output: "Python environment not loaded." };
+  if (!pyodide)
+    return { success: false, output: "Python environment not loaded." };
 
   let outputBuffer = "";
 
