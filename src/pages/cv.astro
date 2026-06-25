@@ -23,20 +23,18 @@ import BaseLayout from "~/layouts/base-layout.astro";
   </div>
 
   <div class="time-line-container mb-10 grid gap-4">
-    <TimeLine
-      title="Bachelor of Computer Applications (BCA)"
-      subtitle="2024 - Present • Bernhardt College, Kathmandu, Nepal"
-    >
-      Studying core computer science subjects including software engineering,
-      database systems, data structures, web development, and networking.
+    <TimeLine subtitle="2024 - Present • Bernhardt College, Kathmandu, Nepal">
+      <Fragment slot="title">Bachelor of Computer Applications (BCA)</Fragment>
+      Studying core computer science subjects including software engineering, database
+      systems, data structures, web development, and networking.
     </TimeLine>
 
     <TimeLine
-      title="+2 Management"
       subtitle="2022 - 2024 • Bernhardt Secondary School, Kathmandu, Nepal"
     >
-      Completed higher secondary education with a focus in management and
-      introductory computer science.
+      <Fragment slot="title">+2 Management</Fragment>
+      Completed higher secondary education with a focus in management and introductory
+      computer science.
     </TimeLine>
   </div>
 
