@@ -1,10 +1,8 @@
 ---
-title: "Hello World"
+title: "Hello World 👋"
 pubDate: "2026-06-21"
 description: "My first blog post, a simple introduction to this space where I’ll share thoughts, learnings, and projects as I build my portfolio."
 ---
-
-# Hello World 👋
 
 Welcome to my blog.
 

@@ -5,8 +5,6 @@ pubDate: "2026-06-25"
 tags: ["Python", "JavaScript", "Pyodide"]
 ---
 
-# How to Run Python in the Browser Using the Pyodide API
-
 When building websites that teach coding or run data scripts, developers traditionally rely on backend servers. When a user clicks "Run," the code travels to a server, executes inside a secure environment, and sends the results back to the frontend.
 
 While this model works, it requires server maintenance, introduces network lag, and brings security risks from executing untrusted user code on your infrastructure.
