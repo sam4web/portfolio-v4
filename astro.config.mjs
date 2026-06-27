@@ -10,12 +10,10 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "http://localhost:4321",
-
+  site: "https://sijalmanandhar.com.np/",
   vite: {
     plugins: [tailwindcss()],
   },
-
   integrations: [sitemap(), astroMermaid()],
   adapter: vercel({
     webAnalytics: {
