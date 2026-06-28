@@ -5,7 +5,7 @@ pubDate: "2026-06-26"
 tags: ["JavaScript", "WebSockets", "Performance", "Real-Time"]
 ---
 
-Ever seen a *"John is typing..."* message in a chat app and wondered how the website knows that?
+Ever seen a _"John is typing..."_ message in a chat app and wondered how the website knows that?
 
 Behind the scenes, the app uses **WebSockets**, an open two-way connection between your browser and the server that allows messages to flow instantly in both directions.
 
@@ -15,7 +15,7 @@ Behind the scenes, the app uses **WebSockets**, an open two-way connection betwe
 
 A fast typist can press 5 keys in one second. Without any control, the browser would send 5 separate notifications to the server for every one of those keystrokes:
 
-> *Key pressed! Key pressed! Key pressed!*
+> _Key pressed! Key pressed! Key pressed!_
 
 Multiply that by hundreds of users typing at the same time, and you have a flood of unnecessary traffic wasting server resources and slowing everything down.
 
@@ -23,13 +23,13 @@ Multiply that by hundreds of users typing at the same time, and you have a flood
 
 ## The Fix: Debouncing
 
-**Debouncing** is a simple technique: wait until the user *pauses* before doing anything.
+**Debouncing** is a simple technique: wait until the user _pauses_ before doing anything.
 
 Here's the rule it follows:
 
 1. User presses a key → start a short timer (e.g., 1.5 seconds).
 2. User presses another key → reset the timer.
-3. User stops typing and the timer runs out → *now* send the update.
+3. User stops typing and the timer runs out → _now_ send the update.
 
 This turns hundreds of chaotic messages into just **two clean signals**: one when typing starts, one when it stops.
 
@@ -65,10 +65,10 @@ function handleKeystroke() {
 
 ## The Result
 
-| Without Debouncing | With Debouncing |
-|--------------------|-----------------|
-| 5 messages per second | 2 messages total |
-| Server gets flooded | Server stays calm |
+| Without Debouncing    | With Debouncing     |
+| --------------------- | ------------------- |
+| 5 messages per second | 2 messages total    |
+| Server gets flooded   | Server stays calm   |
 | UI can lag under load | UI stays responsive |
 
 A one-line timer saves your server from hundreds of unnecessary calls — and keeps your real-time UI fast and clean.

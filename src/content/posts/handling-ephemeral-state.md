@@ -17,7 +17,7 @@ A common first instinct is to save online/offline status in your main database (
 
 The problem? Online status is **ephemeral** i.e. it changes constantly. Every time a user opens a tab, closes a tab, or loses WiFi for two seconds, your backend has to fire a database write just to flip a `true/false` value.
 
-Databases are built for *permanent* data like passwords, messages, user profiles. Making them handle something this fast and temporary is the wrong tool for the job.
+Databases are built for _permanent_ data like passwords, messages, user profiles. Making them handle something this fast and temporary is the wrong tool for the job.
 
 ---
 
@@ -60,9 +60,9 @@ io.on("connection", (socket) => {
 
 ## The Rule of Thumb
 
-| Data Type | Where to Store It |
-|-----------|-------------------|
-| Passwords, messages, profiles | Database |
-| Who is online right now | Server memory (`Map`) |
+| Data Type                     | Where to Store It     |
+| ----------------------------- | --------------------- |
+| Passwords, messages, profiles | Database              |
+| Who is online right now       | Server memory (`Map`) |
 
 Keep permanent data in your database. Keep fast, temporary data in memory. This simple separation keeps your app responsive and your database free for the work it was actually built for.
