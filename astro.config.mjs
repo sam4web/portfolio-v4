@@ -1,23 +1,11 @@
 // @ts-check
-import { defineConfig } from "astro/config";
-
 import tailwindcss from "@tailwindcss/vite";
-
-import sitemap from "@astrojs/sitemap";
-import astroMermaid from "astro-mermaid";
-
-import vercel from "@astrojs/vercel";
+import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://sijalmanandhar.com.np/",
+    site: "https://sijalmanandhar.com.np",
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [sitemap(), astroMermaid()],
-  adapter: vercel({
-    webAnalytics: {
-      enabled: true,
-    },
-  }),
 });

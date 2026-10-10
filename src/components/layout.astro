@@ -1,0 +1,41 @@
+---
+import "@/styles/global.css";
+
+interface Props {
+  title?: string | null;
+  description?: string;
+}
+
+const {
+  title = null,
+  description = "",
+} = Astro.props;
+
+const locale = Astro.currentLocale ?? "en";
+const lang = locale.replace(/_/g, "-");
+
+const pageTitle = `${title ? title + " | " : ""}Sam4Web`;
+---
+
+<!doctype html>
+<html lang={lang} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" href="/icon-32x32.png" sizes="32x32" />
+    <link rel="icon" href="/icon-192x192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  </head>
+
+  <body class="bg-base-bg font-sans text-base-text antialiased">
+    <main id="main">
+      <slot />
+    </main>
+
+
+  </body>
+</html>

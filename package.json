@@ -1,7 +1,6 @@
 {
-  "name": "",
+  "name": "portfolio-b4",
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -13,22 +12,13 @@
     "format": "prettier . --write"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/vercel": "^11.0.0",
-    "@fontsource-variable/jetbrains-mono": "^5.2.8",
-    "@tailwindcss/vite": "^4.3.1",
-    "astro": "^6.4.7",
-    "astro-mermaid": "^2.0.4",
-    "daisyui": "^5.5.23",
-    "dayjs": "^1.11.21",
-    "mermaid": "^11.15.0",
-    "tailwindcss": "^4.3.1"
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.3.8",
+    "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.20",
-    "prettier": "3.8.4",
-    "prettier-plugin-astro": "0.14.1",
-    "prettier-plugin-tailwindcss": "0.8.0"
+    "prettier": "3.9.9",
+    "prettier-plugin-astro": "1.1.0",
+    "prettier-plugin-tailwindcss": "0.8.1"
   }
 }
