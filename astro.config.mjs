@@ -10,7 +10,7 @@ import vercel from "@astrojs/vercel";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://sijalmanandhar.com.np/",
+  site: "https://v4.sijalmanandhar.com.np/",
   vite: {
     plugins: [tailwindcss()],
   },
